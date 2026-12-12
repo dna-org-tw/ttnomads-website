@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>臺東數位遊牧地圖｜TTNomads</title>
+  <meta name="description" content="TTNomads 臺東數位遊牧地圖：友善商家、小聚店家與其他推薦據點。">
+  <link rel="canonical" href="https://ttnomads.tw/map.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ttnomads.tw/map.html">
+  <link rel="alternate" hreflang="en" href="https://ttnomads.tw/map.en.html">
+  <link rel="icon" href="photos/coast-palm.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@100,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="map-page">
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header>
+    <nav class="nav" aria-label="主要">
+      <span class="nav__links">
+        <a href="index.html">首頁</a>
+        <a href="map.html" aria-current="page">地圖</a>
+        <a href="index.html#stories">故事</a>
+        <a href="map.en.html">EN</a>
+      </span>
+      <a class="nav__join" href="https://ttnomads.circle.so/">加入社群</a>
+      <button class="nav__menu" type="button" data-menu aria-expanded="false" aria-controls="drawer">選單</button>
+    </nav>
+    <div class="drawer" id="drawer" data-drawer aria-hidden="true">
+      <button type="button" data-drawer-close>關閉</button>
+      <a href="index.html">首頁</a>
+      <a href="map.html">地圖</a>
+      <a href="https://ttnomads.circle.so/">加入社群</a>
+      <a href="map.en.html">English</a>
+    </div>
+  </header>
+
+  <main id="main" class="mapsec" style="padding-top:96px">
+    <header>
+      <h1 style="font-family:var(--display);font-weight:300;font-size:var(--step-head);line-height:1;margin:0">臺東數位遊牧地圖</h1>
+      <p>這張地圖來自 TTNomads 公開的 Google 地圖，也放在 Circle 資源頁。圖層含 TTNomads、友善商家、小聚店家與其他推薦。搜尋店名或地址即可篩選清單。</p>
+    </header>
+    <iframe class="mapframe" title="TTNomads 臺東數位遊牧地圖" src="https://www.google.com/maps/d/embed?mid=1jiU-gH4iF7e913fadDFio1Cg6OPjoEw&ehbc=0B3F8F" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="maptools">
+      <input type="search" data-search placeholder="搜尋店名、區域、地址" aria-label="搜尋據點">
+      <button class="chip is-on" type="button" data-layer="all">全部</button>
+      <button class="chip" type="button" data-layer="ttnomads">TTNomads</button>
+      <button class="chip" type="button" data-layer="friendly">友善商家</button>
+      <button class="chip" type="button" data-layer="meetup">小聚店家</button>
+      <button class="chip" type="button" data-layer="more">其他推薦</button>
+    </div>
+    <p class="place-count" data-place-count></p>
+    <div class="places" data-places></div>
+    <p><a href="https://www.google.com/maps/d/viewer?mid=1jiU-gH4iF7e913fadDFio1Cg6OPjoEw">在 Google 地圖開啟</a>
+      ·
+      <a href="https://ttnomads.circle.so/c/resources/ttnomads-map">Circle 說明頁</a></p>
+  </main>
+
+  <footer class="footer" style="min-height:auto;padding:40px var(--margin)">
+    <div class="footer__meta">
+      <a href="index.html">TTNomads</a>
+      <span>地圖資料匯出自公開 Google My Maps（mid=1jiU-gH4iF7e913fadDFio1Cg6OPjoEw）。</span>
+      <span>臺東 · 2026</span>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

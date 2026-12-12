@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taitung nomad map · TTNomads</title>
+  <meta name="description" content="TTNomads map of nomad-friendly places, meetup venues, and more spots in Taitung.">
+  <link rel="canonical" href="https://ttnomads.tw/map.en.html">
+  <link rel="alternate" hreflang="en" href="https://ttnomads.tw/map.en.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ttnomads.tw/map.html">
+  <link rel="icon" href="photos/coast-palm.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@100,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="map-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="nav" aria-label="Primary">
+      <span class="nav__links">
+        <a href="en.html">Home</a>
+        <a href="map.en.html" aria-current="page">Map</a>
+        <a href="en.html#stories">Stories</a>
+        <a href="map.html">中文</a>
+      </span>
+      <a class="nav__join" href="https://ttnomads.circle.so/">Join</a>
+      <button class="nav__menu" type="button" data-menu aria-expanded="false" aria-controls="drawer">Menu</button>
+    </nav>
+    <div class="drawer" id="drawer" data-drawer aria-hidden="true">
+      <button type="button" data-drawer-close>Close</button>
+      <a href="en.html">Home</a>
+      <a href="map.en.html">Map</a>
+      <a href="https://ttnomads.circle.so/">Join</a>
+      <a href="map.html">中文</a>
+    </div>
+  </header>
+
+  <main id="main" class="mapsec" style="padding-top:96px">
+    <header>
+      <h1 style="font-family:var(--display);font-weight:300;font-size:var(--step-head);line-height:1;margin:0">Taitung nomad map</h1>
+      <p>This is the public TTNomads Google Map, also linked from the Circle resources page. Layers cover TTNomads, nomad-friendly businesses, meetup venues, and more spots. Search a name or address to filter the list.</p>
+    </header>
+    <iframe class="mapframe" title="TTNomads Taitung map" src="https://www.google.com/maps/d/embed?mid=1jiU-gH4iF7e913fadDFio1Cg6OPjoEw&ehbc=0B3F8F" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="maptools">
+      <input type="search" data-search placeholder="Search name, area, address" aria-label="Search places">
+      <button class="chip is-on" type="button" data-layer="all">All</button>
+      <button class="chip" type="button" data-layer="ttnomads">TTNomads</button>
+      <button class="chip" type="button" data-layer="friendly">Nomad-friendly</button>
+      <button class="chip" type="button" data-layer="meetup">Meetup venues</button>
+      <button class="chip" type="button" data-layer="more">More spots</button>
+    </div>
+    <p class="place-count" data-place-count></p>
+    <div class="places" data-places></div>
+    <p><a href="https://www.google.com/maps/d/viewer?mid=1jiU-gH4iF7e913fadDFio1Cg6OPjoEw">Open in Google Maps</a>
+      ·
+      <a href="https://ttnomads.circle.so/c/resources/ttnomads-map">Circle page</a></p>
+  </main>
+
+  <footer class="footer" style="min-height:auto;padding:40px var(--margin)">
+    <div class="footer__meta">
+      <a href="en.html">TTNomads</a>
+      <span>Map data exported from the public Google My Map (mid=1jiU-gH4iF7e913fadDFio1Cg6OPjoEw).</span>
+      <span>Taitung · 2026</span>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>
