@@ -133,15 +133,22 @@ button, input { font: inherit; color: inherit; }
 .hero {
   background: var(--red);
   color: #111111;
-  padding: 36px var(--margin) 28px;
+  padding: 0 0 0 var(--margin);
   border-bottom: var(--line);
   position: relative;
   overflow: clip;
-  min-height: 88svh;
+  min-height: calc(100svh - 73px);
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 24px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+}
+.hero > div:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 40px 40px 0;
+  min-height: 100%;
 }
 .hero:before {
   content: "";
@@ -155,9 +162,9 @@ button, input { font: inherit; color: inherit; }
 .hero > * { position: relative; }
 .hero__kicker {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   margin: 0 0 12px;
 }
@@ -182,25 +189,32 @@ button, input { font: inherit; color: inherit; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .hero__photo {
   width: 100%;
-  height: min(62svh, 560px);
+  height: 100%;
+  min-height: calc(100svh - 73px);
   object-fit: cover;
-  border: var(--line);
-  box-shadow: var(--shadow);
-  transform: rotate(1.4deg);
+  border: 0;
+  border-left: var(--line);
+  box-shadow: none;
+  transform: scale(1.03);
+  animation: drift 18s cubic-bezier(0.22, 1, 0.36, 1) alternate infinite;
+}
+@keyframes drift {
+  from { transform: scale(1.03) translateY(0); }
+  to { transform: scale(1.08) translateY(-1.5%); }
 }
 
 .strip {
   background: var(--ink);
   color: var(--paper);
-  padding: 18px var(--margin);
+  padding: 22px var(--margin);
   display: flex;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   border-bottom: var(--line);
 }
@@ -210,8 +224,21 @@ button, input { font: inherit; color: inherit; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
-  align-items: start;
+  align-items: stretch;
   border-bottom: var(--line);
+}
+.about > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.about > div:last-child img {
+  width: 100%;
+  flex: 1;
+  min-height: 360px;
+  object-fit: cover;
+  border: var(--line);
+  box-shadow: var(--shadow);
 }
 .about h2,
 .places h2,
@@ -238,7 +265,7 @@ html[lang^="zh"] .mapsec h1 {
   text-transform: none;
   font-size: clamp(32px, 5vw, 56px);
 }
-.about p { margin: 0 0 14px; max-width: 46ch; text-wrap: pretty; }
+.about p { margin: 0 0 14px; max-width: 42ch; text-wrap: pretty; }
 .facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -251,7 +278,7 @@ html[lang^="zh"] .mapsec h1 {
   padding: 14px;
   box-shadow: var(--shadow);
 }
-.facts dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.facts dt { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
 .facts dd { margin: 6px 0 0; font-family: var(--display); font-weight: 900; font-size: 28px; }
 
 .places {
@@ -259,10 +286,15 @@ html[lang^="zh"] .mapsec h1 {
   background: var(--blue);
   color: var(--white);
   border-bottom: var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 40px;
+  align-items: end;
 }
-.places p { max-width: 46ch; }
+.places p { max-width: 42ch; margin: 0; }
 .places__row {
-  margin-top: 28px;
+  grid-column: 1 / -1;
+  margin-top: 12px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr 1fr;
   gap: 16px;
@@ -277,9 +309,10 @@ html[lang^="zh"] .mapsec h1 {
 }
 .places__row figcaption {
   margin-top: 8px;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -328,7 +361,7 @@ html[lang^="zh"] .mapsec h1 {
   padding: 96px var(--margin);
   border-bottom: var(--line);
 }
-.stories header p { max-width: 46ch; }
+.stories header p { max-width: 42ch; }
 .stories__list { display: grid; gap: 40px; margin-top: 32px; }
 .story {
   display: grid;
@@ -390,8 +423,8 @@ html[lang^="zh"] .story h3 { font-family: "Noto Sans TC", sans-serif; text-trans
 .ticketbody { padding: 28px; }
 .ticketbody .mono {
   font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  font-size: 13px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .ticketbody strong {
@@ -497,13 +530,14 @@ html[lang^="zh"] .story h3 { font-family: "Noto Sans TC", sans-serif; text-trans
 @media (max-width: 860px) {
   .nav__links { display: none; }
   .nav__menu { display: block; }
-  .hero, .about, .places__row, .maptease, .story, .story:nth-child(even), .ticket, .pass {
+  .hero, .about, .places, .places__row, .maptease, .story, .story:nth-child(even), .ticket, .pass {
     grid-template-columns: 1fr;
   }
-  .hero { min-height: 0; padding-top: 24px; }
+  .hero { min-height: 0; padding: 24px var(--margin) 0; }
+  .hero > div:first-child { padding: 0 0 24px; }
   .hero h1 { font-size: clamp(32px, 11vw, 52px); }
   .hero h1 .line { white-space: nowrap; }
-  .hero__photo { height: 42svh; transform: none; }
+  .hero__photo { height: 48svh; min-height: 48svh; border-left: 0; border-top: var(--line); animation: none; transform: none; }
   .story:nth-child(even) .story__media { order: 0; }
   .ticket .stub { border-left: 0; border-top: 2px dashed var(--ink); }
   .about, .places, .stories, .maptease, .pass { padding: 56px var(--margin); }
