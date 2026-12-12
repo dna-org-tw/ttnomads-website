@@ -25,7 +25,12 @@ python3 -m http.server 4173
 
 ## 部署
 
-尚未綁定正式網域。`ttnomads.tw` 目前無法連線。本 repo 可接到 GitHub Pages 或既有主機，**上線前需 KK 核准**。
+GitHub Pages 由 `main` 根目錄發佈。網域 `ttnomads.tw` 在 Gandi LiveDNS：
+
+- `@` A／AAAA 指向 GitHub Pages
+- `www` CNAME 到 `dna-org-tw.github.io.`
+
+HTTPS 憑證由 GitHub 核發後再開強制 HTTPS。
 
 ## 照片授權
 
