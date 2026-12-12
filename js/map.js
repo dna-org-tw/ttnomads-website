@@ -7,10 +7,10 @@
 
   const lang = document.documentElement.lang === "en" ? "en" : "zh";
   const labels = {
-    ttnomads: { zh: "TTNomads", en: "TTNomads" },
-    friendly: { zh: "友善商家", en: "Nomad-friendly" },
-    meetup: { zh: "小聚店家", en: "Meetup venues" },
-    more: { zh: "其他推薦", en: "More spots" },
+    ttnomads: { zh: "社群收錄", en: "Community picks" },
+    friendly: { zh: "遠距工作友善", en: "Work-friendly" },
+    meetup: { zh: "認識人的場地", en: "Meet people" },
+    more: { zh: "旅居生活推薦", en: "Local-life picks" },
   };
   const copy = {
     zh: { all: "全部", open: "地圖", n: (n) => `${n} 處` },
